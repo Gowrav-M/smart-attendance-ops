@@ -1,0 +1,43 @@
+name: SmartAttendanceApp
+options:
+  bundleIdPrefix: org.mit.smartattendance
+  deploymentTarget:
+    iOS: "15.0"
+  xcodeVersion: "15.0"
+
+settings:
+  PRODUCT_NAME: SmartAttendanceApp
+  MARKETING_VERSION: "1.0.0"
+  CURRENT_PROJECT_VERSION: "1"
+  CODE_SIGNING_ALLOWED: NO
+  CODE_SIGN_IDENTITY: ""
+  CODE_SIGNING_REQUIRED: NO
+
+targets:
+  SmartAttendanceApp:
+    type: application
+    platform: iOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: SmartAttendance-iOS-PoC/App
+        excludes:
+          - "Entitlements.plist"
+      - path: SmartAttendance-iOS-PoC/Authentication
+      - path: SmartAttendance-iOS-PoC/SecureEnclave
+      - path: SmartAttendance-iOS-PoC/Networking
+      - path: SmartAttendance-iOS-PoC/Models
+      - path: SmartAttendance-iOS-PoC/Views
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: org.mit.smartattendance.poc
+      INFOPLIST_FILE: SmartAttendance-iOS-PoC/App/Info.plist
+      CODE_SIGN_ENTITLEMENTS: SmartAttendance-iOS-PoC/App/Entitlements.plist
+      TARGETED_DEVICE_FAMILY: "1" # iPhone
+      ARCHS: "arm64"
+      VALID_ARCHS: "arm64"
+      SWIFT_VERSION: "5.0"
+      ENABLE_BITCODE: NO
+    dependencies:
+      - sdk: LocalAuthentication.framework
+      - sdk: Security.framework
+      - sdk: SwiftUI.framework
+      - sdk: Network.framework

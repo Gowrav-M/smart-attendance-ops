@@ -1,0 +1,12 @@
+{
+  "local_http": "http://127.0.0.1:8765",
+  "local_ws": "ws://127.0.0.1:8765/api/bridge/ws",
+  "local_camera_ws": "ws://127.0.0.1:8765/api/bridge/camera/ws",
+  "tunnel_https": "https://condensedly-nonartistic-nikita.ngrok-free.dev",
+  "tunnel_wss": "wss://condensedly-nonartistic-nikita.ngrok-free.dev/api/bridge/ws",
+  "tunnel_camera_ws": "wss://condensedly-nonartistic-nikita.ngrok-free.dev/api/bridge/camera/ws",
+  "local_url": "http://127.0.0.1:8765",
+  "bridge_url": "https://condensedly-nonartistic-nikita.ngrok-free.dev",
+  "status": "ONLINE",
+  "updated_at": "2026-11-27T17:55:00Z"
+}

@@ -1,0 +1,137 @@
+{
+  "institution": "Maharaja Institute of Technology Thandavapura",
+  "department": "Computer Science and Engineering (Artificial Intelligence and Machine Learning)",
+  "department_code": "CSE-AIML",
+  "academic_year": "2026-2027",
+  "semester": 5,
+  "section": "A",
+  "classroom": "CSE(AI&ML) - 502",
+  "class_teacher": {
+    "name": "Prof. Sandhya R",
+    "initials": "SR"
+  },
+  "subjects": [
+    {
+      "code": "BCS 501",
+      "name": "Software Engineering & Project Management",
+      "initials": "SE&PM",
+      "faculty": "Prof. Abhilash R",
+      "faculty_initials": "AR"
+    },
+    {
+      "code": "BCS502",
+      "name": "Computer Networks",
+      "initials": "CN",
+      "faculty": "Prof. Sandhya R",
+      "faculty_initials": "SR"
+    },
+    {
+      "code": "BCS503",
+      "name": "Theory of Computation",
+      "initials": "ToC",
+      "faculty": "Prof. Shreenidhi N Koppal",
+      "faculty_initials": "SNK"
+    },
+    {
+      "code": "BAIL 504",
+      "name": "Data Visualization Lab",
+      "initials": "DV",
+      "faculty": "Mr. Vinay Kumar V K",
+      "faculty_initials": "VK"
+    },
+    {
+      "code": "BAI515A",
+      "name": "Unix System Programming",
+      "initials": "USP",
+      "faculty": "Mamatha N B",
+      "faculty_initials": "MNB"
+    },
+    {
+      "code": "BAI586",
+      "name": "Mini Project",
+      "initials": "MP",
+      "faculty": "Prof. Abhilash R / Prof. Shreenidhi N Koppal",
+      "faculty_initials": "SNC/SNK"
+    },
+    {
+      "code": "BRMK557",
+      "name": "Research Methodology and IPR",
+      "initials": "RM&IPR",
+      "faculty": "Prof. Gowthami CN",
+      "faculty_initials": "GCN"
+    },
+    {
+      "code": "BCS508",
+      "name": "Environmental Studies and E-waste",
+      "initials": "EV",
+      "faculty": "Prof. Kusma R",
+      "faculty_initials": "KR"
+    },
+    {
+      "code": "PTT",
+      "name": "Placement and Training",
+      "initials": "PTT",
+      "faculty": "Prof. Shreenidhi N Koppal",
+      "faculty_initials": "SNK"
+    },
+    {
+      "code": "BPEK559",
+      "name": "MUSIC",
+      "initials": "MUSIC",
+      "faculty": "Dr. Sunil C",
+      "faculty_initials": "SNC"
+    }
+  ],
+  "periods": [
+    {"index": 1, "start": "08:30", "end": "09:30"},
+    {"index": 2, "start": "09:30", "end": "10:30"},
+    {"type": "TEA_BREAK", "start": "10:30", "end": "11:00"},
+    {"index": 3, "start": "11:00", "end": "12:00"},
+    {"index": 4, "start": "12:00", "end": "13:00"},
+    {"type": "LUNCH_BREAK", "start": "13:00", "end": "13:45"},
+    {"index": 5, "start": "13:45", "end": "14:35"},
+    {"index": 6, "start": "14:35", "end": "15:30"},
+    {"index": 7, "start": "15:30", "end": "16:15"}
+  ],
+  "schedule": {
+    "Monday": [
+      {"period": 1, "subject": "RM", "faculty": "GCN"},
+      {"period": 2, "subject": "EV", "faculty": "KR"},
+      {"period": 3, "subject": "SE", "faculty": "AR"},
+      {"period": 4, "subject": "CN", "faculty": "SR"},
+      {"period": 5, "subject": "USP", "faculty": "MNB"},
+      {"period": 6, "subject": "PLACEMENT & TRAINING", "faculty": "SNK"},
+      {"period": 7, "subject": "MUSIC", "faculty": "SNC"}
+    ],
+    "Tuesday": [
+      {"period": 1, "subject": "ToC", "faculty": "SNK"},
+      {"period": 2, "subject": "CN", "faculty": "SR"},
+      {"period": 3, "subject": "SE", "faculty": "AR"},
+      {"period": 4, "subject": "NPTEL VIDEOS", "faculty": "GV"},
+      {"period": "5-7", "subject": "DV (B1) / CN (B2) - LAB", "faculty": "VK / SNC"}
+    ],
+    "Wednesday": [
+      {"period": 1, "subject": "USP", "faculty": "MNB"},
+      {"period": 2, "subject": "CN", "faculty": "SR"},
+      {"period": 3, "subject": "RM", "faculty": "GCN"},
+      {"period": 4, "subject": "SE", "faculty": "AR"},
+      {"period": 5, "subject": "USP", "faculty": "MNB"},
+      {"period": 6, "subject": "PLACEMENT & TRAINING", "faculty": "SNK"},
+      {"period": 7, "subject": "MUSIC", "faculty": "SNC"}
+    ],
+    "Thursday": [
+      {"period": 1, "subject": "SE", "faculty": "AR"},
+      {"period": 2, "subject": "RM", "faculty": "GCN"},
+      {"period": 3, "subject": "ToC", "faculty": "SNK"},
+      {"period": 4, "subject": "ToC", "faculty": "SNK"},
+      {"period": "5-7", "subject": "DV (B2) / CN (B1) - LAB", "faculty": "VK / SNC"}
+    ],
+    "Friday": [
+      {"period": 1, "subject": "CN", "faculty": "SR"},
+      {"period": 2, "subject": "USP", "faculty": "MNB"},
+      {"period": 3, "subject": "EV", "faculty": "KR"},
+      {"period": 4, "subject": "ToC", "faculty": "SNK"},
+      {"period": "5-7", "subject": "MINI PROJECT", "faculty": "AR / SNK"}
+    ]
+  }
+}

@@ -1,0 +1,90 @@
+name: Build iOS Touch ID Companion App (iPhone 7)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  build-ios-app:
+    runs-on: macos-15
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: System & Toolchain Inspection (Task 2)
+        run: |
+          echo "=== SYSTEM ARCHITECTURE ==="
+          uname -m
+          echo "=== MACOS VERSION ==="
+          sw_vers
+          echo "=== ACTIVE XCODE PATH ==="
+          xcode-select -p
+          echo "=== XCODEBUILD VERSION ==="
+          xcodebuild -version
+          echo "=== INSTALLED SDks ==="
+          xcodebuild -showsdks
+          echo "=== SWIFT VERSION ==="
+          swift --version
+
+      - name: Install Project Generator (xcodegen)
+        run: |
+          if ! command -v xcodegen &> /dev/null; then
+            echo "Installing xcodegen via Homebrew..."
+            brew install xcodegen
+          fi
+          xcodegen --version
+
+      - name: Generate Xcode Project from Specification (Task 3)
+        run: |
+          xcodegen generate
+          ls -la SmartAttendanceApp.xcodeproj
+
+      - name: Build Application Archive with xcodebuild
+        run: |
+          xcodebuild -project SmartAttendanceApp.xcodeproj \
+            -scheme SmartAttendanceApp \
+            -configuration Release \
+            -destination "generic/platform=iOS" \
+            -archivePath "build/SmartAttendance.xcarchive" \
+            archive \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO
+
+      - name: Package & Sign IPA for TrollStore 2 (Task 4)
+        run: |
+          mkdir -p build/Payload
+          cp -r build/SmartAttendance.xcarchive/Products/Applications/SmartAttendanceApp.app build/Payload/
+
+          echo "Applying TrollStore ad-hoc codesign with entitlements..."
+          codesign --force --sign - --entitlements SmartAttendance-iOS-PoC/App/Entitlements.plist build/Payload/SmartAttendanceApp.app
+
+          echo "Packaging into SmartAttendance-iOS-PoC.ipa..."
+          cd build
+          zip -r SmartAttendance-iOS-PoC.ipa Payload
+          cd ..
+
+      - name: Verify IPA Integrity & ARM64 Architecture
+        run: |
+          echo "=== 1. VERIFY ZIP ARCHIVE ==="
+          unzip -t build/SmartAttendance-iOS-PoC.ipa
+          
+          echo "=== 2. VERIFY EXECUTABLE ARCHITECTURE ==="
+          file build/Payload/SmartAttendanceApp.app/SmartAttendanceApp
+          otool -hv build/Payload/SmartAttendanceApp.app/SmartAttendanceApp || true
+
+          echo "=== 3. VERIFY INFO.PLIST ==="
+          plutil -p build/Payload/SmartAttendanceApp.app/Info.plist
+
+          echo "=== 4. VERIFY CODESIGN & ENTITLEMENTS ==="
+          codesign -d --entitlements :- build/Payload/SmartAttendanceApp.app
+
+      - name: Upload IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SmartAttendance-iOS-PoC-ipa
+          path: build/SmartAttendance-iOS-PoC.ipa
+          retention-days: 7

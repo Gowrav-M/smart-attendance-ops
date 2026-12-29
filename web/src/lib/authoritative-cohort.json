@@ -1,0 +1,646 @@
+{
+  "section": "5A",
+  "count": 64,
+  "students": [
+    {
+      "student_id": "4MN23CI042",
+      "usn": "4MN23CI042",
+      "name": "Student 01",
+      "email": "student01@example.edu",
+      "total_conducted": 106,
+      "total_attended": 89,
+      "attendance_percentage": 82.62,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI001",
+      "usn": "4MN24CI001",
+      "name": "Student 02",
+      "email": "student02@example.edu",
+      "total_conducted": 106,
+      "total_attended": 104,
+      "attendance_percentage": 98.23,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI002",
+      "usn": "4MN24CI002",
+      "name": "Student 03",
+      "email": "student03@example.edu",
+      "total_conducted": 106,
+      "total_attended": 103,
+      "attendance_percentage": 97.66,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI003",
+      "usn": "4MN24CI003",
+      "name": "Student 04",
+      "email": "student04@example.edu",
+      "total_conducted": 106,
+      "total_attended": 103,
+      "attendance_percentage": 96.6,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI004",
+      "usn": "4MN24CI004",
+      "name": "Student 05",
+      "email": "student05@example.edu",
+      "total_conducted": 106,
+      "total_attended": 70,
+      "attendance_percentage": 64.58,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI005",
+      "usn": "4MN24CI005",
+      "name": "Student 06",
+      "email": "student06@example.edu",
+      "total_conducted": 106,
+      "total_attended": 103,
+      "attendance_percentage": 97.47,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI006",
+      "usn": "4MN24CI006",
+      "name": "Student 07",
+      "email": "student07@example.edu",
+      "total_conducted": 106,
+      "total_attended": 104,
+      "attendance_percentage": 98.48,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI007",
+      "usn": "4MN24CI007",
+      "name": "Student 08",
+      "email": "student08@example.edu",
+      "total_conducted": 106,
+      "total_attended": 91,
+      "attendance_percentage": 85.21,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI008",
+      "usn": "4MN24CI008",
+      "name": "Student 09",
+      "email": "student09@example.edu",
+      "total_conducted": 106,
+      "total_attended": 95,
+      "attendance_percentage": 88.57,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI009",
+      "usn": "4MN24CI009",
+      "name": "Student 10",
+      "email": "student10@example.edu",
+      "total_conducted": 106,
+      "total_attended": 101,
+      "attendance_percentage": 94.86,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI011",
+      "usn": "4MN24CI011",
+      "name": "Student 11",
+      "email": "student11@example.edu",
+      "total_conducted": 106,
+      "total_attended": 99,
+      "attendance_percentage": 93.29,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI012",
+      "usn": "4MN24CI012",
+      "name": "Student 12",
+      "email": "student12@example.edu",
+      "total_conducted": 106,
+      "total_attended": 95,
+      "attendance_percentage": 89.48,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI013",
+      "usn": "4MN24CI013",
+      "name": "Student 13",
+      "email": "student13@example.edu",
+      "total_conducted": 106,
+      "total_attended": 99,
+      "attendance_percentage": 92.19,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI014",
+      "usn": "4MN24CI014",
+      "name": "GOWRAV M",
+      "email": "student014@example.edu",
+      "total_conducted": 106,
+      "total_attended": 106,
+      "attendance_percentage": 100.0,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI015",
+      "usn": "4MN24CI015",
+      "name": "Student 14",
+      "email": "student14@example.edu",
+      "total_conducted": 106,
+      "total_attended": 98,
+      "attendance_percentage": 92.25,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI016",
+      "usn": "4MN24CI016",
+      "name": "Student 15",
+      "email": "student15@example.edu",
+      "total_conducted": 106,
+      "total_attended": 106,
+      "attendance_percentage": 100.0,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI017",
+      "usn": "4MN24CI017",
+      "name": "Student 16",
+      "email": "student16@example.edu",
+      "total_conducted": 106,
+      "total_attended": 95,
+      "attendance_percentage": 89.48,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI018",
+      "usn": "4MN24CI018",
+      "name": "Student 17",
+      "email": "student17@example.edu",
+      "total_conducted": 106,
+      "total_attended": 98,
+      "attendance_percentage": 92.06,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI019",
+      "usn": "4MN24CI019",
+      "name": "Student 18",
+      "email": "student18@example.edu",
+      "total_conducted": 106,
+      "total_attended": 98,
+      "attendance_percentage": 92.97,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI020",
+      "usn": "4MN24CI020",
+      "name": "Student 19",
+      "email": "student19@example.edu",
+      "total_conducted": 106,
+      "total_attended": 105,
+      "attendance_percentage": 99.12,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI021",
+      "usn": "4MN24CI021",
+      "name": "Student 20",
+      "email": "student20@example.edu",
+      "total_conducted": 106,
+      "total_attended": 96,
+      "attendance_percentage": 88.36,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI022",
+      "usn": "4MN24CI022",
+      "name": "Student 21",
+      "email": "student21@example.edu",
+      "total_conducted": 106,
+      "total_attended": 82,
+      "attendance_percentage": 76.83,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI023",
+      "usn": "4MN24CI023",
+      "name": "Student 22",
+      "email": "student22@example.edu",
+      "total_conducted": 106,
+      "total_attended": 90,
+      "attendance_percentage": 85.09,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI024",
+      "usn": "4MN24CI024",
+      "name": "Student 23",
+      "email": "student23@example.edu",
+      "total_conducted": 106,
+      "total_attended": 100,
+      "attendance_percentage": 93.97,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI025",
+      "usn": "4MN24CI025",
+      "name": "Student 24",
+      "email": "student24@example.edu",
+      "total_conducted": 106,
+      "total_attended": 96,
+      "attendance_percentage": 89.38,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI026",
+      "usn": "4MN24CI026",
+      "name": "Student 25",
+      "email": "student25@example.edu",
+      "total_conducted": 106,
+      "total_attended": 103,
+      "attendance_percentage": 97.47,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI027",
+      "usn": "4MN24CI027",
+      "name": "Student 26",
+      "email": "student26@example.edu",
+      "total_conducted": 106,
+      "total_attended": 95,
+      "attendance_percentage": 89.44,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI028",
+      "usn": "4MN24CI028",
+      "name": "Student 27",
+      "email": "student27@example.edu",
+      "total_conducted": 106,
+      "total_attended": 102,
+      "attendance_percentage": 96.69,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI029",
+      "usn": "4MN24CI029",
+      "name": "Student 28",
+      "email": "student28@example.edu",
+      "total_conducted": 106,
+      "total_attended": 99,
+      "attendance_percentage": 92.99,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI030",
+      "usn": "4MN24CI030",
+      "name": "Student 29",
+      "email": "student29@example.edu",
+      "total_conducted": 106,
+      "total_attended": 93,
+      "attendance_percentage": 87.73,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI031",
+      "usn": "4MN24CI031",
+      "name": "Student 30",
+      "email": "student30@example.edu",
+      "total_conducted": 106,
+      "total_attended": 98,
+      "attendance_percentage": 93.13,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI032",
+      "usn": "4MN24CI032",
+      "name": "Student 31",
+      "email": "student31@example.edu",
+      "total_conducted": 106,
+      "total_attended": 96,
+      "attendance_percentage": 90.75,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI033",
+      "usn": "4MN24CI033",
+      "name": "Student 32",
+      "email": "student32@example.edu",
+      "total_conducted": 106,
+      "total_attended": 102,
+      "attendance_percentage": 95.62,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI034",
+      "usn": "4MN24CI034",
+      "name": "Student 33",
+      "email": "student33@example.edu",
+      "total_conducted": 106,
+      "total_attended": 98,
+      "attendance_percentage": 92.16,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI036",
+      "usn": "4MN24CI036",
+      "name": "Student 34",
+      "email": "student34@example.edu",
+      "total_conducted": 106,
+      "total_attended": 95,
+      "attendance_percentage": 89.24,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI037",
+      "usn": "4MN24CI037",
+      "name": "Student 35",
+      "email": "student35@example.edu",
+      "total_conducted": 106,
+      "total_attended": 94,
+      "attendance_percentage": 88.71,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI038",
+      "usn": "4MN24CI038",
+      "name": "Student 36",
+      "email": "student36@example.edu",
+      "total_conducted": 106,
+      "total_attended": 103,
+      "attendance_percentage": 96.24,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI039",
+      "usn": "4MN24CI039",
+      "name": "Student 37",
+      "email": "student37@example.edu",
+      "total_conducted": 106,
+      "total_attended": 102,
+      "attendance_percentage": 96.54,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI040",
+      "usn": "4MN24CI040",
+      "name": "Student 38",
+      "email": "student38@example.edu",
+      "total_conducted": 106,
+      "total_attended": 96,
+      "attendance_percentage": 90.32,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI041",
+      "usn": "4MN24CI041",
+      "name": "Student 39",
+      "email": "student39@example.edu",
+      "total_conducted": 106,
+      "total_attended": 96,
+      "attendance_percentage": 90.38,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI042",
+      "usn": "4MN24CI042",
+      "name": "Student 40",
+      "email": "student40@example.edu",
+      "total_conducted": 106,
+      "total_attended": 101,
+      "attendance_percentage": 94.59,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI043",
+      "usn": "4MN24CI043",
+      "name": "Student 41",
+      "email": "student41@example.edu",
+      "total_conducted": 106,
+      "total_attended": 106,
+      "attendance_percentage": 100.0,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI044",
+      "usn": "4MN24CI044",
+      "name": "Student 42",
+      "email": "student42@example.edu",
+      "total_conducted": 106,
+      "total_attended": 106,
+      "attendance_percentage": 100.0,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI045",
+      "usn": "4MN24CI045",
+      "name": "Student 43",
+      "email": "student43@example.edu",
+      "total_conducted": 106,
+      "total_attended": 103,
+      "attendance_percentage": 97.47,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI046",
+      "usn": "4MN24CI046",
+      "name": "Student 44",
+      "email": "student44@example.edu",
+      "total_conducted": 106,
+      "total_attended": 102,
+      "attendance_percentage": 96.58,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI047",
+      "usn": "4MN24CI047",
+      "name": "Student 45",
+      "email": "student45@example.edu",
+      "total_conducted": 106,
+      "total_attended": 104,
+      "attendance_percentage": 98.23,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI048",
+      "usn": "4MN24CI048",
+      "name": "Student 46",
+      "email": "student46@example.edu",
+      "total_conducted": 106,
+      "total_attended": 100,
+      "attendance_percentage": 94.08,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI049",
+      "usn": "4MN24CI049",
+      "name": "Student 47",
+      "email": "student47@example.edu",
+      "total_conducted": 106,
+      "total_attended": 78,
+      "attendance_percentage": 72.93,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI050",
+      "usn": "4MN24CI050",
+      "name": "Student 48",
+      "email": "student48@example.edu",
+      "total_conducted": 106,
+      "total_attended": 90,
+      "attendance_percentage": 83.08,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI051",
+      "usn": "4MN24CI051",
+      "name": "Student 49",
+      "email": "student49@example.edu",
+      "total_conducted": 106,
+      "total_attended": 97,
+      "attendance_percentage": 91.23,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI052",
+      "usn": "4MN24CI052",
+      "name": "Student 50",
+      "email": "student50@example.edu",
+      "total_conducted": 106,
+      "total_attended": 100,
+      "attendance_percentage": 94.77,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI053",
+      "usn": "4MN24CI053",
+      "name": "Student 51",
+      "email": "student51@example.edu",
+      "total_conducted": 106,
+      "total_attended": 85,
+      "attendance_percentage": 80.77,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI054",
+      "usn": "4MN24CI054",
+      "name": "Student 52",
+      "email": "student52@example.edu",
+      "total_conducted": 106,
+      "total_attended": 97,
+      "attendance_percentage": 92.39,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI055",
+      "usn": "4MN24CI055",
+      "name": "Student 53",
+      "email": "student53@example.edu",
+      "total_conducted": 106,
+      "total_attended": 98,
+      "attendance_percentage": 92.21,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI056",
+      "usn": "4MN24CI056",
+      "name": "Student 54",
+      "email": "student54@example.edu",
+      "total_conducted": 106,
+      "total_attended": 98,
+      "attendance_percentage": 92.18,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI057",
+      "usn": "4MN24CI057",
+      "name": "Student 55",
+      "email": "student55@example.edu",
+      "total_conducted": 106,
+      "total_attended": 98,
+      "attendance_percentage": 91.1,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI058",
+      "usn": "4MN24CI058",
+      "name": "Student 56",
+      "email": "student56@example.edu",
+      "total_conducted": 106,
+      "total_attended": 102,
+      "attendance_percentage": 96.69,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI059",
+      "usn": "4MN24CI059",
+      "name": "Student 57",
+      "email": "student57@example.edu",
+      "total_conducted": 106,
+      "total_attended": 101,
+      "attendance_percentage": 95.55,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI060",
+      "usn": "4MN24CI060",
+      "name": "Student 58",
+      "email": "student58@example.edu",
+      "total_conducted": 106,
+      "total_attended": 100,
+      "attendance_percentage": 93.85,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN24CI061",
+      "usn": "4MN24CI061",
+      "name": "Student 59",
+      "email": "student59@example.edu",
+      "total_conducted": 106,
+      "total_attended": 105,
+      "attendance_percentage": 99.12,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN25CI400",
+      "usn": "4MN25CI400",
+      "name": "Student 60",
+      "email": "student60@example.edu",
+      "total_conducted": 106,
+      "total_attended": 100,
+      "attendance_percentage": 93.9,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN25CI401",
+      "usn": "4MN25CI401",
+      "name": "Student 61",
+      "email": "student61@example.edu",
+      "total_conducted": 106,
+      "total_attended": 103,
+      "attendance_percentage": 97.16,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN25CI404",
+      "usn": "4MN25CI404",
+      "name": "Student 62",
+      "email": "student62@example.edu",
+      "total_conducted": 106,
+      "total_attended": 101,
+      "attendance_percentage": 95.61,
+      "enrolled_subjects": 6
+    },
+    {
+      "student_id": "4MN25CI405",
+      "usn": "4MN25CI405",
+      "name": "Student 63",
+      "email": "student63@example.edu",
+      "total_conducted": 106,
+      "total_attended": 103,
+      "attendance_percentage": 97.49,
+      "enrolled_subjects": 6
+    }
+  ]
+}

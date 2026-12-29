@@ -1,0 +1,332 @@
+{
+  "section": "5A",
+  "department": "5th Sem CSE (AI & ML)",
+  "college": "MIT Thandavapura",
+  "students": [
+    {
+      "usn": "4MN23CI042",
+      "name": "Student 01",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI001",
+      "name": "Student 02",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI002",
+      "name": "Student 03",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI003",
+      "name": "Student 04",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI004",
+      "name": "Student 05",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI005",
+      "name": "Student 06",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI006",
+      "name": "Student 07",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI007",
+      "name": "Student 08",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI008",
+      "name": "Student 09",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI009",
+      "name": "Student 10",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI011",
+      "name": "Student 11",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI012",
+      "name": "Student 12",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI013",
+      "name": "Student 13",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI014",
+      "name": "Gowrav M",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI015",
+      "name": "Student 14",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI016",
+      "name": "Student 15",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI017",
+      "name": "Student 16",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI018",
+      "name": "Student 17",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI019",
+      "name": "Student 18",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI020",
+      "name": "Student 19",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI021",
+      "name": "Student 20",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI022",
+      "name": "Student 21",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI023",
+      "name": "Student 22",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI024",
+      "name": "Student 23",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI025",
+      "name": "Student 24",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI026",
+      "name": "Student 25",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI027",
+      "name": "Student 26",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI028",
+      "name": "Student 27",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI029",
+      "name": "Student 28",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI030",
+      "name": "Student 29",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI031",
+      "name": "Student 30",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI032",
+      "name": "Student 31",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI033",
+      "name": "Student 32",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI034",
+      "name": "Student 33",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI036",
+      "name": "Student 34",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI037",
+      "name": "Student 35",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI038",
+      "name": "Student 36",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI039",
+      "name": "Student 37",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI040",
+      "name": "Student 38",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI041",
+      "name": "Student 39",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI042",
+      "name": "Student 40",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI043",
+      "name": "Student 41",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI044",
+      "name": "Student 42",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI045",
+      "name": "Student 43",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI046",
+      "name": "Student 44",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI047",
+      "name": "Student 45",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI048",
+      "name": "Student 46",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI049",
+      "name": "Student 47",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI050",
+      "name": "Student 48",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI051",
+      "name": "Student 49",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI052",
+      "name": "Student 50",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI053",
+      "name": "Student 51",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI054",
+      "name": "Student 52",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI055",
+      "name": "Student 53",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI056",
+      "name": "Student 54",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI057",
+      "name": "Student 55",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI058",
+      "name": "Student 56",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI059",
+      "name": "Student 57",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI060",
+      "name": "Student 58",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI061",
+      "name": "Student 59",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN24CI099",
+      "name": "Synthetic Student",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN25CI400",
+      "name": "Student 60",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN25CI401",
+      "name": "Student 61",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN25CI404",
+      "name": "Student 62",
+      "department": "5th Sem CSE (AI & ML)"
+    },
+    {
+      "usn": "4MN25CI405",
+      "name": "Student 63",
+      "department": "5th Sem CSE (AI & ML)"
+    }
+  ]
+}

@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Attendance Gateway | MIT Thandavapura</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/kiosk/css/styles.css?v=2026.11.27.3">
+</head>
+<body class="state-IDLE">
+
+  <!-- =========================================================================
+       INSTITUTIONAL HEADER (Obsidian Studio & Dynamic Island Pills)
+       ========================================================================= -->
+  <header class="kiosk-header">
+    <div class="brand-section">
+      <div class="brand-emblem" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
+      </div>
+      <div class="brand-titles">
+        <h1>Maharaja Institute of Technology Thandavapura</h1>
+        <p>5th Sem CSE (AI &amp; ML) &bull; Section 5A Biometric Check-In Terminal</p>
+      </div>
+    </div>
+
+    <div class="header-telemetry">
+      <div id="sessionBadge" class="badge badge-session">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+          <line x1="8" y1="21" x2="16" y2="21"/>
+          <line x1="12" y1="17" x2="12" y2="21"/>
+        </svg>
+        <span id="sessionLabel">Room CS-502 &bull; Live Timetable</span>
+        <select id="kioskSubjectSelect" class="kiosk-subject-select" title="Select Active Kiosk Subject (Auto, Standby, or Manual Class Override)">
+          <option value="AUTO">Auto (Live Schedule)</option>
+          <option value="STANDBY">Standby (Preview Only)</option>
+          <option value="BAI586">BAI586 &bull; Mini Project</option>
+          <option value="BCS 501">BCS 501 &bull; Software Engg</option>
+          <option value="BCS502">BCS502 &bull; Computer Networks</option>
+          <option value="BCS503">BCS503 &bull; Theory of Comp</option>
+          <option value="BAI515A">BAI515A &bull; Unix Sys Prog</option>
+          <option value="BRMK557">BRMK557 &bull; Research Meth</option>
+          <option value="BCS508">BCS508 &bull; Env Studies</option>
+          <option value="BAIL 504">BAIL 504 &bull; Data Viz Lab</option>
+          <option value="TRAIN501">TRAIN501 &bull; Placement</option>
+          <option value="BPEK559">BPEK559 &bull; MUSIC</option>
+          <option value="NPTEL501">NPTEL501 &bull; NPTEL</option>
+        </select>
+      </div>
+
+      <div id="networkBadge" class="badge badge-online">
+        <span class="status-dot"></span>
+        <span id="networkLabel">EDGE ONLINE</span>
+      </div>
+
+      <div id="outboxBadge" class="badge badge-outbox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/>
+          <path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>
+        </svg>
+        <span id="outboxLabel">OUTBOX: 0 PENDING</span>
+      </div>
+
+      <div class="badge badge-time">
+        <span id="liveClock">10:30:00 AM</span>
+      </div>
+
+      <button id="btnToggleAudio" class="badge badge-audio-toggle" title="Toggle verification audio chimes [M]">
+        <svg id="audioIconOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+        </svg>
+        <span id="audioToggleLabel">SOUND</span>
+      </button>
+
+      <button id="btnToggleDevTelemetry" class="badge badge-dev-toggle" title="Toggle Live Diagnostics [D]">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+        </svg>
+        <span>INSPECTOR [D]</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       MAIN KIOSK VIEWPORT (SPLIT BENTO LAYOUT)
+       ========================================================================= -->
+  <main class="kiosk-main">
+
+    <!-- LEFT: 16:9 CAMERA FEED + 60FPS APPLE FACE-ID BIOMETRIC CANVAS -->
+    <section class="camera-card" aria-label="Camera Live Feed">
+      <div class="camera-viewport">
+        <!-- Multi-Person Clear-Camera Alert Banner (Blossom Rose Pill) -->
+        <div id="multiPersonAlert" class="camera-clear-alert" style="display: none;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="18" height="18">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+            <line x1="12" y1="9" x2="12" y2="13"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          <span id="multiPersonAlertText">Multiple people detected. Please keep only one student in frame.</span>
+        </div>
+
+        <!-- Morphing Dynamic Island Optical Status Capsule -->
+        <div id="cameraDynamicIsland" class="camera-dynamic-island" aria-live="polite">
+          <span class="island-dot"></span>
+          <span id="reticleStatusText" class="island-status-text">Ready for Check-In</span>
+          <span id="islandConfidenceBadge" class="island-meta-pill" style="display: none;">LIVE</span>
+        </div>
+
+        <!-- Live Local MJPEG Stream -->
+        <img id="cameraStream" class="camera-stream-img" src="/api/v1/kiosk/stream" alt="Live Camera Preview">
+
+        <!-- 60fps Apple Face-ID Segmented Biometric HUD -->
+        <div class="biometric-hud-overlay" aria-hidden="true">
+          <div class="camera-vignette"></div>
+          <canvas id="biometricCanvas" class="biometric-canvas"></canvas>
+
+          <!-- Precision Debug Face Tracker Box (visible cleanly when Inspector [D] is active) -->
+          <div id="dynamicFaceTracker" class="dynamic-face-tracker" style="display: none;">
+            <div class="tracker-corner tc-tl"></div>
+            <div class="tracker-corner tc-tr"></div>
+            <div class="tracker-corner tc-bl"></div>
+            <div class="tracker-corner tc-br"></div>
+            <div id="trackerLabel" class="tracker-label">TRACKING</div>
+          </div>
+        </div>
+
+        <!-- Floating Obsidian Dynamic Island Liveness Guidance Pill -->
+        <div id="floatingChallenge" class="floating-challenge-hud" style="display: none;">
+          <div class="hud-top-row">
+            <div class="hud-steps">
+              <span id="step1Indicator" class="step-pill step-active">Step 1</span>
+              <span id="step2Indicator" class="step-pill step-pending">Step 2</span>
+            </div>
+            <div id="challengeTimer" class="hud-timer">12.0s</div>
+          </div>
+
+          <div class="hud-body">
+            <div id="challengeDirectionIcon" class="hud-direction-icon"></div>
+            <div class="hud-text">
+              <h3 id="challengePrompt">Please turn your head slightly to your right</h3>
+              <p id="challengeSubtitle">Natural movement verification in progress</p>
+            </div>
+          </div>
+
+          <div class="hud-progress-bar-bg">
+            <div id="challengeProgressBar" class="hud-progress-bar-fill"></div>
+          </div>
+        </div>
+
+        <!-- Developer Diagnostics Bar (Toggled via [D]) -->
+        <div id="devTelemetryStrip" class="camera-telemetry-strip" style="display: none;">
+          <span>FPS <strong id="telemetryFps">30.0</strong></span>
+          <span>Cycle <strong id="telemetryLatency">23.4ms</strong></span>
+          <span>Sensor <strong id="telemetryHardware">Integrated Camera</strong></span>
+          <span>Attempt <strong id="telemetryAttemptId">---</strong></span>
+          <span>State <strong id="telemetryStateVersion">v1</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: OBSIDIAN STUDIO BENTO VERIFICATION PANEL -->
+    <section class="info-card-column" aria-label="Attendance Panel">
+      <div class="panel-card">
+
+        <!-- Hero State Header -->
+        <div id="stateHero" class="state-hero hero-IDLE">
+          <div id="stateHeroIcon" class="state-hero-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 7V5a2 2 0 0 1 2-2h2"/>
+              <path d="M17 3h2a2 2 0 0 1 2 2v2"/>
+              <path d="M21 17v2a2 2 0 0 1-2 2h-2"/>
+              <path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </div>
+          <div class="state-hero-content">
+            <h2 id="stateHeroTitle">Ready for Check-In</h2>
+            <p id="stateHeroMsg">Step in front of the camera and center your face inside the aperture ring.</p>
+          </div>
+        </div>
+
+        <!-- CARD A: STANDARD VERIFICATION FLOW -->
+        <div id="standardFlowCard" class="flow-card">
+          <div class="student-card">
+            <div class="student-avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+            </div>
+            <div class="student-details">
+              <h3 id="studentNameDisplay">Waiting for Student</h3>
+              <div id="studentUsnDisplay" class="usn">---</div>
+              <div class="dept">5th Sem CSE (AI &amp; ML) &bull; Section 5A</div>
+            </div>
+          </div>
+
+          <div class="verification-progress-list">
+            <div id="progStep1" class="prog-step prog-step-active">
+              <div class="prog-bullet">1</div>
+              <div class="prog-info">
+                <strong>Framing &amp; Lighting</strong>
+                <span>Clear frontal alignment inside optical ring</span>
+              </div>
+              <span id="progStep1Status" class="prog-tag prog-tag-active">Aligning</span>
+            </div>
+
+            <div id="progStep2" class="prog-step prog-step-pending">
+              <div class="prog-bullet">2</div>
+              <div class="prog-info">
+                <strong>Multi-Frame Anti-Spoofing</strong>
+                <span>4-frame neural photo &amp; video defense</span>
+              </div>
+              <span id="progStep2Status" class="prog-tag prog-tag-pending">Waiting</span>
+            </div>
+
+            <div id="progStep3" class="prog-step prog-step-pending">
+              <div class="prog-bullet">3</div>
+              <div class="prog-info">
+                <strong>Biometric Template Match</strong>
+                <span>DPAPI-encrypted SFace verification</span>
+              </div>
+              <span id="progStep3Status" class="prog-tag prog-tag-pending">Waiting</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD B: VERIFIED READY PANEL (Sage + Warm Gold Obsidian Accent) -->
+        <div id="verifiedReadyCard" class="verified-ready-panel" style="display: none;">
+          <div class="verified-badge-row">
+            <div class="verified-shield-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <polyline points="9 12 11 14 15 10"/>
+              </svg>
+            </div>
+            <div class="verified-headline">
+              <h3>Identity &amp; Liveness Confirmed</h3>
+              <p>Auto-confirming attendance (or press Enter immediately)</p>
+            </div>
+          </div>
+
+          <div class="student-highlight-box">
+            <div class="student-avatar avatar-verified">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+            </div>
+            <div class="student-info-col">
+              <div id="verifiedStudentName" class="verified-name">---</div>
+              <div id="verifiedStudentUsn" class="verified-usn">---</div>
+              <div class="verified-course">5th Sem CSE (AI &amp; ML) &bull; Room 502</div>
+            </div>
+          </div>
+
+          <button id="btnAuthorizeAttendance" type="button" class="btn-authorize-prominent" title="Click or Press Enter to Record Attendance">
+            <div class="btn-authorize-inner">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" width="24" height="24">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              <div class="btn-authorize-text">
+                <span class="btn-main-label">AUTHORIZE ATTENDANCE</span>
+                <span class="btn-sub-label">Press [Enter] or Click to Confirm</span>
+              </div>
+            </div>
+          </button>
+
+          <div class="latch-timeout-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <span>Window closes in <strong id="latchSeconds">30.0</strong>s if unconfirmed</span>
+          </div>
+        </div>
+
+        <!-- CARD C: ATTENDANCE RECORDED PANEL -->
+        <div id="attendanceRecordedCard" class="attendance-recorded-panel" style="display: none;">
+          <div class="recorded-success-hero">
+            <div class="recorded-checkmark-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <h3>Attendance Recorded</h3>
+            <p>Present mark saved to durable classroom ledger.</p>
+          </div>
+
+          <div class="receipt-card">
+            <div class="receipt-row">
+              <span class="receipt-label">Student</span>
+              <span id="recordedStudentInfo" class="receipt-value">---</span>
+            </div>
+            <div class="receipt-row">
+              <span class="receipt-label">Venue</span>
+              <span class="receipt-value">MIT Section 5A &bull; Room 502</span>
+            </div>
+            <div class="receipt-row">
+              <span class="receipt-label">Timestamp</span>
+              <span id="recordedTimeStr" class="receipt-value">10:30:15 AM</span>
+            </div>
+            <div class="receipt-row">
+              <span class="receipt-label">Verification</span>
+              <span class="receipt-value">FACE_BIOMETRIC (SFace + PAD)</span>
+            </div>
+          </div>
+
+          <div class="recorded-auto-reset-banner">
+            <span>Ready for next student in <strong id="resetTimerCount">6.0</strong>s</span>
+          </div>
+        </div>
+
+        <!-- CARD D: WAITING FOR NEXT STUDENT PANEL -->
+        <div id="waitingNextStudentCard" class="waiting-next-panel" style="display: none;">
+          <div class="waiting-next-hero">
+            <div class="waiting-next-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </div>
+            <h3 id="waitingNextTitle">Please Step Aside</h3>
+            <p id="waitingNextMsg">Attendance has been logged. Clear the frame for the next student.</p>
+          </div>
+          <div class="waiting-next-instruction-box">
+            <p>Camera resets automatically once the frame clears for 1.5 seconds.</p>
+          </div>
+        </div>
+
+        <!-- Secondary Action Controls -->
+        <div class="action-buttons">
+          <button id="btnResetChallenge" class="btn btn-secondary" title="Reset active challenge [R]">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15">
+              <polyline points="1 4 1 10 7 10"/>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+            </svg>
+            Reset [R]
+          </button>
+
+          <button id="btnBarcodeFallback" class="btn btn-secondary" title="Enter College ID Barcode [B]">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15">
+              <line x1="3" y1="5" x2="3" y2="19"/>
+              <line x1="7" y1="5" x2="7" y2="19"/>
+              <line x1="11" y1="5" x2="11" y2="19"/>
+              <line x1="15" y1="5" x2="15" y2="19"/>
+              <line x1="21" y1="5" x2="21" y2="19"/>
+            </svg>
+            Barcode ID [B]
+          </button>
+
+          <button id="btnFacultyReview" class="btn btn-secondary" title="Notify room instructor">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            Faculty Help
+          </button>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       FOOTER INSTRUCTIONAL STRIP
+       ========================================================================= -->
+  <footer class="kiosk-footer">
+    <div class="footer-instructions">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="12" y1="16" x2="12" y2="12"/>
+        <line x1="12" y1="8" x2="12.01" y2="8"/>
+      </svg>
+      <span id="footerInstructionText">Look directly at the camera under natural lighting to begin check-in.</span>
+    </div>
+    <div class="footer-shortcuts">
+      <span>MIT Thandavapura &bull; Edge Biometric Kiosk &bull; Zero Cloud Image Storage</span>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       COLLEGE ID BARCODE FALLBACK MODAL
+       ========================================================================= -->
+  <div id="barcodeModal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>College ID Barcode Verification</h3>
+        <button id="btnCloseBarcodeModal" class="btn btn-secondary" style="padding: 6px 10px;">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-copy">
+          Scan your student ID barcode or enter your 10-character USN to log manual check-in:
+        </p>
+        <input type="text" id="barcodeInput" placeholder="e.g. 4MN24CI014">
+        <div id="barcodeFeedback" class="modal-error" style="display: none;"></div>
+        <div class="action-buttons">
+          <button id="btnCancelBarcode" class="btn btn-secondary">Cancel</button>
+          <button id="btnSubmitBarcode" class="btn btn-primary">Submit USN</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modular JavaScript Entry Point -->
+  <script type="module" src="/static/kiosk/js/app.js?v=2026.12.05.5"></script>
+</body>
+</html>
