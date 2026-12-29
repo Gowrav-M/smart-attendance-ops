@@ -11,6 +11,7 @@ Live demo: [attendance.gowrav.tech](https://attendance.gowrav.tech) · License: 
 ![ONNX Runtime](https://img.shields.io/badge/ONNX-YuNet%20%2B%20SFace%20%2B%20MiniFASNet-141416?style=flat-square)
 ![MCP](https://img.shields.io/badge/MCP-78%20Tools-141416?style=flat-square)
 ![Tests](https://img.shields.io/badge/pytest-58%20test%20files-141416?style=flat-square)
+[![CI](https://github.com/Gowrav-M/smart-attendance-ops/actions/workflows/ci.yml/badge.svg)](https://github.com/Gowrav-M/smart-attendance-ops/actions/workflows/ci.yml)
 
 ---
 

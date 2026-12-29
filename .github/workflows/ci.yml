@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  backend-tests:
+    name: Backend Unit Tests (Python 3.11)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.11"
+          enable-cache: true
+
+      - name: Install OpenCV system libraries
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libgl1 libglib2.0-0
+
+      - name: Install dependencies
+        run: uv sync --frozen --group dev --extra vision --extra optimization
+
+      - name: Run core non-live pytest suites
+        run: |
+          uv run pytest \
+            tests/test_attendance_recorder.py \
+            tests/test_cloud_sync_client.py \
+            tests/test_presentation_attack_detection.py \
+            tests/test_vtu_attendance_math.py \
+            tests/test_crypto_token.py \
+            tests/test_device_auth.py \
+            tests/test_sqlite_outbox.py \
+            tests/test_event_contracts.py \
+            tests/test_production_guard_negative.py \
+            -q
+
+  web-checks:
+    name: Web Typecheck, Tests & Build (Next.js 14)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: https://placeholder.supabase.co
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: placeholder-anon-key
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: TypeScript check
+        run: npx tsc --noEmit
+
+      - name: Schedule unit tests
+        run: npx tsx --test src/lib/schedule-utils.test.ts
+
+      - name: Production build
+        run: npm run build
