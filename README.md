@@ -28,11 +28,17 @@ Live demo: [attendance.gowrav.tech](https://attendance.gowrav.tech) · License: 
 
 ### 3. Mobile Web App & PWA (390x844)
 
+Live mobile views (`390x844`):
+
 <p align="center">
   <img src="docs/assets/mobile-01-landing.png" width="31%" alt="Mobile landing page hero" />
   <img src="docs/assets/mobile-02-calculator.png" width="31%" alt="Mobile attendance checker and faculty overview" />
   <img src="docs/assets/mobile-03-login.png" width="31%" alt="Mobile Google OAuth and Admin login portal" />
 </p>
+
+Portal bottom navigation dock diagram (rendered from the live Student, Faculty, and Admin floating Obsidian + Blossom Pink dock design):
+
+![Mobile portal bottom navigation dock across Student, Faculty, and Admin portals](docs/assets/mobile-portal-dock.png)
 
 ### Connected Integrations
 
@@ -79,58 +85,15 @@ Smart Attendance Ops separates **biometric execution on the edge** from **academ
 
 Raw frames and 128-D face templates never leave the local edge workstation. Only minimal, HMAC-signed attendance events cross into Supabase.
 
-```mermaid
-flowchart LR
-    Cam["Classroom Camera / Barcode"] --> Edge["FastAPI Edge Gateway (:8000)"]
-    subgraph Local ["Local Edge Workstation (Offline-Capable)"]
-        Edge --> PAD["YuNet + MiniFASNet PAD + SFace"]
-        PAD --> Enc["AES-256-GCM + Windows DPAPI Store"]
-        Edge --> WAL["SQLite WAL Outbox (data/edge_outbox.db)"]
-        WAL --> Firewall["Cloud Privacy Firewall"]
-        Edge --> MCP["MCP Server (78 Tools)"]
-    end
-    Firewall -->|"HMAC-SHA256 signed event"| Receiver["Supabase Edge: edge-attendance-receiver"]
-    Receiver --> PG["PostgreSQL + 37 RLS Migrations"]
-    PG --> Web["Next.js 14 Portals (Student / Faculty / Admin)"]
-    MCP -->|"Scoped read & draft-only actions"| Web
-```
+![Edge-to-Cloud topology showing local ONNX pipeline, DPAPI store, SQLite WAL outbox, MCP server, Supabase RLS, and Next.js portals](docs/assets/arch-topology.png)
 
 ### 4-Stage Biometric Verification Pipeline
 
-```mermaid
-flowchart TD
-    Frame["Incoming Video Frame"] --> Detect["1. YuNet Face Detection + 5 Landmarks (227 KB ONNX)"]
-    Detect --> Quality["2. Quality Gate (blur Laplacian >= 30.0, conf >= 0.55)"]
-    Quality --> Spoof["3. Dual-Scale MiniFASNet PAD (V2 + V1SE)"]
-    Spoof -->|"Replay/Attack score >= 0.42 on ANY scale"| RejectSpoof["REJECT: Spoof Detected"]
-    Spoof -->|"Liveness >= 0.62"| Embed["4. SFace 128-D Embedding + Cosine Match"]
-    Embed -->|"top1 < 0.58"| Unknown["UNKNOWN"]
-    Embed -->|"top1 - top2 < 0.12"| Ambiguous["AMBIGUOUS (Hold for review)"]
-    Embed -->|"top1 >= 0.58 and margin >= 0.12"| Matched["MATCHED -> Write SQLite WAL"]
-```
+![Four-stage biometric verification pipeline: YuNet detection, quality gate, dual-scale MiniFASNet PAD, and SFace 128-D margin match](docs/assets/arch-biometric-pipeline.png)
 
 ### Offline Sync & Integrity Sequence
 
-```mermaid
-sequenceDiagram
-    participant K as Kiosk Engine
-    participant DB as Local SQLite (WAL)
-    participant W as Outbox Sync Worker
-    participant EF as edge-attendance-receiver
-    participant PG as Supabase PostgreSQL
-
-    K->>DB: Persist attendance event (is_synced = 0)
-    Note over DB: Survives Wi-Fi outage or process restart
-    W->>DB: Poll unsynced batch (default 50 rows)
-    W->>W: Run BiometricPrivacyViolationError key check
-    W->>W: Sign payload with HMAC-SHA256 (DPAPI-protected secret)
-    W->>EF: POST signed event + X-Device-UUID + timestamp
-    EF->>EF: Verify HMAC signature in constant time
-    EF->>PG: Idempotent upsert into attendance ledger
-    PG-->>EF: 200 OK
-    EF-->>W: Acknowledge event IDs
-    W->>DB: Mark is_synced = 1
-```
+![Six-step offline sync and HMAC-SHA256 integrity sequence between kiosk, SQLite WAL, sync worker, Edge Function, and PostgreSQL](docs/assets/arch-offline-sync.png)
 
 ---
 

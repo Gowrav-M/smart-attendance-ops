@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useState, useEffect, useCallback } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ISLAND_SPRING } from "@/components/dynamic-island";
 import { useAuth } from "@/lib/auth-context";
 import { ProtectedRoute } from "@/components/protected-route";
 import { supabase } from "@/lib/supabase";
@@ -30,6 +32,8 @@ import {
   Clock,
   RefreshCw,
   Radio,
+  Plus,
+  ChevronRight,
 } from "lucide-react";
 import { AdminIntegrationsHub } from "@/components/admin-integrations-hub";
 import { HermesAssistantDrawer } from "@/components/hermes-assistant-drawer";
@@ -158,6 +162,7 @@ function AdminPortalContent() {
   const [resolutionNotes, setResolutionNotes] = useState<Record<string, string>>({});
   const [isProcessing, setIsProcessing] = useState<string | null>(null);
   const [studentSearch, setStudentSearch] = useState("");
+  const [mobileDockMenuOpen, setMobileDockMenuOpen] = useState(false);
 
   // Modal Dialogs
   const [studentModalOpen, setStudentModalOpen] = useState(false);
@@ -789,7 +794,7 @@ function AdminPortalContent() {
   const pendingProposals = operationalProposals.filter((p) => p.status === "PENDING");
 
   return (
-    <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
+    <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-28 sm:pt-8 lg:pb-8 space-y-6 sm:space-y-8">
       {/* Admin Profile Header Bento Card (Intelly Typography & Color System) */}
       <div className="bg-white border border-[#EAE2D3] rounded-[28px] sm:rounded-[32px] p-5 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5 shadow-hairline">
         <div className="flex items-center space-x-4 sm:space-x-5">
@@ -2097,6 +2102,172 @@ function AdminPortalContent() {
         userRole="ADMIN"
         activeCourseCode="INSTITUTIONAL"
       />
+
+      {/* Floating Intelly Mobile Bottom Dock (Obsidian Capsule + Blossom Pink Quick Action) */}
+      <nav
+        aria-label="Admin mobile navigation"
+        className="lg:hidden fixed bottom-4 inset-x-4 z-40 pointer-events-none flex flex-col items-center gap-2.5"
+      >
+        <AnimatePresence>
+          {mobileDockMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: 12, scale: 0.94 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 10, scale: 0.95 }}
+              transition={ISLAND_SPRING}
+              className="pointer-events-auto w-full max-w-[232px] rounded-[24px] bg-[#141416]/95 backdrop-blur-xl border border-white/15 shadow-2xl p-2 flex flex-col gap-1 text-white"
+            >
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileDockMenuOpen(false);
+                  setTargetEnrollStudent(null);
+                  setEnrollModalOpen(true);
+                }}
+                className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl hover:bg-white/10 transition-colors text-xs font-semibold cursor-pointer"
+              >
+                <span className="flex items-center gap-2.5">
+                  <Camera className="w-4 h-4 text-[#F3D66B]" />
+                  <span>Enroll Face</span>
+                </span>
+                <ChevronRight className="w-3.5 h-3.5 text-white/50" />
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileDockMenuOpen(false);
+                  setEditingStudent(null);
+                  setStudentModalOpen(true);
+                }}
+                className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl hover:bg-white/10 transition-colors text-xs font-semibold cursor-pointer"
+              >
+                <span className="flex items-center gap-2.5">
+                  <GraduationCap className="w-4 h-4 text-[#C3D28E]" />
+                  <span>Add Student</span>
+                </span>
+                <ChevronRight className="w-3.5 h-3.5 text-white/50" />
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileDockMenuOpen(false);
+                  setEditingSession(null);
+                  setClassModalOpen(true);
+                }}
+                className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl hover:bg-white/10 transition-colors text-xs font-semibold cursor-pointer"
+              >
+                <span className="flex items-center gap-2.5">
+                  <Calendar className="w-4 h-4 text-[#A7C7EA]" />
+                  <span>Schedule Class</span>
+                </span>
+                <ChevronRight className="w-3.5 h-3.5 text-white/50" />
+              </button>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <div className="pointer-events-auto w-full max-w-sm rounded-full bg-[#141416]/95 backdrop-blur-xl border border-white/15 shadow-2xl px-3 py-2 flex items-center justify-around text-white/75">
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab("QUARANTINE");
+              setMobileDockMenuOpen(false);
+            }}
+            className={`relative flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-full transition-colors min-w-[54px] cursor-pointer ${
+              activeTab === "QUARANTINE" ? "text-white" : "hover:text-white"
+            }`}
+          >
+            <AlertTriangle className="w-4 h-4 text-[#F3D66B]" />
+            <span className="text-[10px] font-semibold">Reviews</span>
+            {activeTab === "QUARANTINE" && (
+              <motion.span
+                layoutId="admin-dock-dot"
+                transition={ISLAND_SPRING}
+                className="w-1 h-1 rounded-full bg-[#F3D66B] mt-0.5"
+              />
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab("STUDENTS");
+              setMobileDockMenuOpen(false);
+            }}
+            className={`relative flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-full transition-colors min-w-[54px] cursor-pointer ${
+              activeTab === "STUDENTS" ? "text-white" : "hover:text-white"
+            }`}
+          >
+            <GraduationCap className="w-4 h-4 text-[#C3D28E]" />
+            <span className="text-[10px] font-semibold">Students</span>
+            {activeTab === "STUDENTS" && (
+              <motion.span
+                layoutId="admin-dock-dot"
+                transition={ISLAND_SPRING}
+                className="w-1 h-1 rounded-full bg-[#C3D28E] mt-0.5"
+              />
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileDockMenuOpen((prev) => !prev)}
+            aria-label={mobileDockMenuOpen ? "Close quick actions" : "Open quick actions"}
+            aria-expanded={mobileDockMenuOpen}
+            className="w-11 h-11 rounded-full bg-[#F4B8DA] hover:bg-[#F7C5E1] active:scale-95 text-[#3E172E] shadow-lg flex items-center justify-center transition-all border-2 border-[#141416] cursor-pointer"
+          >
+            <motion.span
+              animate={{ rotate: mobileDockMenuOpen ? 45 : 0 }}
+              transition={ISLAND_SPRING}
+              className="flex items-center justify-center"
+            >
+              <Plus className="w-5 h-5 stroke-[2.5]" />
+            </motion.span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab("CLASSES");
+              setMobileDockMenuOpen(false);
+            }}
+            className={`relative flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-full transition-colors min-w-[54px] cursor-pointer ${
+              activeTab === "CLASSES" ? "text-white" : "hover:text-white"
+            }`}
+          >
+            <Calendar className="w-4 h-4 text-[#A7C7EA]" />
+            <span className="text-[10px] font-semibold">Classes</span>
+            {activeTab === "CLASSES" && (
+              <motion.span
+                layoutId="admin-dock-dot"
+                transition={ISLAND_SPRING}
+                className="w-1 h-1 rounded-full bg-[#A7C7EA] mt-0.5"
+              />
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab("INTEGRATIONS");
+              setMobileDockMenuOpen(false);
+            }}
+            className={`relative flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-full transition-colors min-w-[54px] cursor-pointer ${
+              activeTab === "INTEGRATIONS" ? "text-white" : "hover:text-white"
+            }`}
+          >
+            <Cpu className="w-4 h-4 text-[#F4B8DA]" />
+            <span className="text-[10px] font-semibold">AI Hub</span>
+            {activeTab === "INTEGRATIONS" && (
+              <motion.span
+                layoutId="admin-dock-dot"
+                transition={ISLAND_SPRING}
+                className="w-1 h-1 rounded-full bg-[#F4B8DA] mt-0.5"
+              />
+            )}
+          </button>
+        </div>
+      </nav>
     </div>
   );
 }
