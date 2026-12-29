@@ -28,17 +28,13 @@ Live demo: [attendance.gowrav.tech](https://attendance.gowrav.tech) · License: 
 
 ### 3. Mobile Web App & PWA (390x844)
 
-Live mobile views (`390x844`):
-
 <p align="center">
   <img src="docs/assets/mobile-01-landing.png" width="31%" alt="Mobile landing page hero" />
   <img src="docs/assets/mobile-02-calculator.png" width="31%" alt="Mobile attendance checker and faculty overview" />
   <img src="docs/assets/mobile-03-login.png" width="31%" alt="Mobile Google OAuth and Admin login portal" />
 </p>
 
-Portal bottom navigation dock diagram (rendered from the live Student, Faculty, and Admin floating Obsidian + Blossom Pink dock design):
-
-![Mobile portal bottom navigation dock across Student, Faculty, and Admin portals](docs/assets/mobile-portal-dock.png)
+Inside the signed-in portals (`/student`, `/faculty`, `/admin`), mobile screens (`< 1024px`) render a floating bottom navigation dock with role tabs and quick actions (dispute request, camera/profile shortcuts, face enrollment, and class scheduling).
 
 ### Connected Integrations
 
