@@ -36,11 +36,11 @@ export const maxDuration = 60;
 export const dynamic = "force-dynamic";
 
 type RouteContext = {
-  params: { slug?: string[] } | Promise<{ slug?: string[] }>;
+  params: Promise<{ slug?: string[] }>;
 };
 
 async function getSlug(context: RouteContext): Promise<string[]> {
-  const resolved = await Promise.resolve(context.params);
+  const resolved = await context.params;
   return resolved?.slug || [];
 }
 
