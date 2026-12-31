@@ -42,7 +42,7 @@ jobs:
             -q
 
   web-checks:
-    name: Web Typecheck, Tests & Build (Next.js 14)
+    name: Web Typecheck, Tests & Build (Next.js 15)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -60,7 +60,7 @@ jobs:
           cache-dependency-path: web/package-lock.json
 
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
 
       - name: TypeScript check
         run: npx tsc --noEmit
